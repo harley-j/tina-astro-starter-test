@@ -20,6 +20,13 @@ export default defineConfig({
   // Get this from tina.io
   token: process.env.TINA_TOKEN,
 
+  // Temporary: prod identity only accepts key-bound token proofs signed for
+  // identity-v2.tinajs.io, while tinacms defaults to identity.tinajs.io.
+  // Remove once identity accepts both hostnames.
+  tinaioConfig: {
+    identityApiUrlOverride: "https://identity-v2.tinajs.io",
+  },
+
   build: {
     outputFolder: "admin",
     publicFolder: "public",
